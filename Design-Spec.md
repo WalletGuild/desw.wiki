@@ -12,10 +12,9 @@ A plugin system should be developed whereby transaction networks like Bitcoin an
 
 This service is intended to be accessed via an API. The API will use bitjws authentication, and should use both HTTP and websockets. Authenticated Users should be able to transact with each other, as well as with valid parties on Transaction Networks.
 
- + [ ] flask-bitjws HTTP API
- + [ ] bitjws-sockjs-server websocket API
- + [ ] All of the plugin interface commands available
- + [ ] Internal transfers
+ + [ ] HTTP API
+ + [ ] websocket API
+ + [ ] All of the plugin interface commands available to API Users
+ + [ ] Internal transfers between Users
  + [ ] Balance and history queries
-
-Like with other flask-bitjws APIs, SQLAlchemy should be used to store data like user balances, addresses, transfers, etc..
+ + [ ] Swagger documentation
