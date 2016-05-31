@@ -2,19 +2,32 @@
 
 A plugin system should be developed whereby transaction networks like Bitcoin and Dash can be made available via a common interface. For an example of this interface, see [the mock plugin](https://github.com/deginner/desw/blob/master/desw/plugin.py#L52).
 
+### Database
+
+For a database, this project will use SQLAlchemy, which is compatible with many SQL databases. This is standard, when using [flask-bitjws](https://github.com/deginner/flask-bitjws), and also allows use of [sqlalchemy-login-models](https://github.com/deginner/sqlalchemy-login-models).
+
+Tables/Models to use:
+
+ + User
+ + UserKey
+ + Balance
+ + Address
+ + Credit
+ + Debit
+
+For table details, see code.
+
+### HTTP API
+
+The HTTP API will use bitjws for authentication, and swagger to describe itself. This is the standard [flask-bitjws](https://github.com/deginner/flask-bitjws) setup, and that package will simplify development. Each of the plugin commands (except address validation, which can be done locally) should be available via the API.
+
 + [ ] Get new address
-+ [ ] Validate address
 + [ ] Send to address
-+ [ ] Users can specify fee for sending
 + [ ] Get transaction history/details
++ [ ] HTTP callbacks for balance and transfer notifications
 
-### API
+### Websocket API
 
-This service is intended to be accessed via an API. The API will use bitjws authentication, and should use both HTTP and websockets. Authenticated Users should be able to transact with each other, as well as with valid parties on Transaction Networks.
+![API Framework](http://i.imgur.com/WwsfkV6.jpg)
 
- + [ ] HTTP API
- + [ ] websocket API
- + [ ] All of the plugin interface commands available to API Users
- + [ ] Internal transfers between Users
- + [ ] Balance and history queries
- + [ ] Swagger documentation
+Balance and transfer notifications should be made available via websocket API. To do this, the [bitjws-sockjs-server](https://github.com/deginner/bitjws-sockjs-server) project should be used. This service will listen for notifications on a message queue and publish them to subscribed, authenticated listeners.
