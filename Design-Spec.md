@@ -1,6 +1,6 @@
 ### Transaction Network Plugins
 
-A plugin system has been developed whereby transaction networks like Bitcoin and Dash can be made available via a common interface. For a simple example of this interface, see [the mock plugin](https://github.com/deginner/desw/blob/master/desw/plugin.py#L52).
+A plugin system has been developed whereby transaction networks like Bitcoin and Dash can be made available via a common interface. For a simple example of this interface, see [the mock plugin](https://github.com/deginner/desw/blob/master/desw/plugin.py#L52). A more full-featured example is [desw-bitcoin](https://github.com/deginner/desw-bitcoin).
 
 ##### Plugin Names
 
