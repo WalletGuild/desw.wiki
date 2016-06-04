@@ -1,6 +1,27 @@
 ### Transaction Network Plugins
 
-A plugin system should be developed whereby transaction networks like Bitcoin and Dash can be made available via a common interface. For an example of this interface, see [the mock plugin](https://github.com/deginner/desw/blob/master/desw/plugin.py#L52).
+A plugin system has been developed whereby transaction networks like Bitcoin and Dash can be made available via a common interface. For a simple example of this interface, see [the mock plugin](https://github.com/deginner/desw/blob/master/desw/plugin.py#L52).
+
+##### Plugin Names
+
+Each plugin should be named `desw_NAME` where `NAME` is the name of the plugin. If it is in `config.ini`, and it is installed, then the plugin be automatically loaded by the `desw.plugin.load_plugins` function.
+
+##### Static Keys
+
+Each plugin is expected to have two static keys: `CURRENCY` and `NETWORK`. `CURRENCY` is the currency code this plugin supports, and `NETWORK` is the name of the transaction network. i.e. currency BTC, network Bitcoin
+
+##### Plugin Functions
+Each plugin must implement these functions: `get_new_address`, `validate_address`, and `send_to_address`.
+
+`get_new_address` takes no arguments, and returns a new address from the user's account.
+
+`validate_address` takes an address, and optional network argument. If the address is valid for the given network, then `True` will be returned, otherwise `False`.
+
+`send_to_address` takes an amount and an address for arguments. If successful, a unique transaction ID should be returned.
+
+##### Crediting Accounts
+
+The final requirement for a plugin is to create `Credit` records corresponding to incoming transactions, and to call `desw.process_credit` with each. This will update the user balance, processing the deposit for desw.
 
 ### Database
 
